@@ -1,0 +1,16 @@
+- hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+  - name: "Touch a test file"
+    ansible.builtin.file:
+      path: /tmp/pull_works.txt
+      state: touch
+      mode: u=rw,g=r,o-rwx
+
+  - name: "Install htop"
+    become: true
+    community.general.pacman:
+      name: htop
+      state: present
