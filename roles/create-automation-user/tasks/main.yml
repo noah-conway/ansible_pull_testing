@@ -26,5 +26,5 @@
     comment: 'Otto the "otto-mated" user ;)'
     groups: automation
     state: present
-    password: '12345'
+    password: "{{ 12345 | password_hash('sha512') }}"
 
