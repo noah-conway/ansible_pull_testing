@@ -22,7 +22,7 @@
   become: yes
   ansible.builtin.user:
     name: otto
-    UID: 1400
+    uid: 1400
     comment: 'Otto the "otto-mated" user ;)'
     groups: automation
     state: present
