@@ -26,5 +26,12 @@
     comment: 'Otto the "otto-mated" user ;)'
     groups: automation
     state: present
-    password: "{{ 12345 | password_hash('sha512') }}"
+    password: "!"
+
+- name: "Add SSH public key"
+  become: yes
+  ansible.posix.authorized_key:
+    user: otto
+    state: present
+    key: "{{ workstation_ssh_key }}"
 
