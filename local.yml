@@ -2,6 +2,9 @@
   connection: local
   become: true
 
+  roles:
+    - create-automation-user
+
   tasks:
   - name: "Touch a test file"
     ansible.builtin.file:
